@@ -1,0 +1,35 @@
+# ===== ห้ามอัปโหลดขึ้น GitHub =====
+
+# ข้อมูลลับ: token ของ Telegram และรหัสผ่าน
+.env
+
+# ข้อมูลที่มีใบหน้า/ป้ายทะเบียนของคนจริง และฐานข้อมูลรายการ
+violations/
+private/
+*.db
+*.db-wal
+*.db-shm
+
+# วิดีโอและไฟล์โมเดลขนาดใหญ่ (ตรวจสิทธิ์การใช้งานก่อนแชร์ ใส่ลิงก์ใน README แทน)
+videos/*
+!videos/.gitkeep
+models/*
+!models/.gitkeep
+!models/helmet-README.txt
+*.pt
+*.onnx
+annotated*.mp4
+runs/
+
+# ค่าที่เฉพาะเครื่อง/เฉพาะสถานที่ของเรา
+calibration.json
+crosswalk.json
+zones.json
+launcher_settings.json
+dashboard.log
+reports/
+
+# ไฟล์ที่โปรแกรมสร้างเอง
+.venv/
+__pycache__/
+*.pyc
