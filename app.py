@@ -342,7 +342,7 @@ class Api:
                 cmd = [sys.executable, "--dashboard"]
             else:
                 cmd = script_cmd("dashboard.py", [])[:1] + ["-m", "streamlit", "run", os.path.join(BUNDLE, "dashboard.py"),
-                                                           "--server.headless", "true", "--server.port", "8501",
+                                                           "--server.headless", "true", "--server.address", "localhost", "--server.port", "8501",
                                                            "--browser.gatherUsageStats", "false"]
             self.dash = subprocess.Popen(cmd, cwd=HERE, env=dict(os.environ, PYTHONUTF8="1"), creationflags=NO_WINDOW,
                                          stdin=subprocess.DEVNULL, stdout=logf, stderr=subprocess.STDOUT)
@@ -395,8 +395,14 @@ def run_embedded():
 
     # exe แบบไม่มีหน้าต่างดำ: ถ้าไม่มีที่ให้พิมพ์ข้อความ ให้ทิ้งไปแทนการ error
     for name in ("stdout", "stderr"):
-        if getattr(sys, name) is None:
+        stream = getattr(sys, name)
+        if stream is None:
             setattr(sys, name, open(os.devnull, "w", encoding="utf-8"))
+        else:  # ข้อความไทย/อีโมจิ ต้องเป็น utf-8 ไม่งั้น error ตอนพิมพ์
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, ValueError):
+                pass
     if sys.argv[1] == "--run":
         script = os.path.join(BUNDLE, sys.argv[2])
         sys.argv = [script] + sys.argv[3:]
@@ -405,7 +411,7 @@ def run_embedded():
     else:
         from streamlit.web import cli as stcli
 
-        sys.argv = ["streamlit", "run", os.path.join(BUNDLE, "dashboard.py"), "--server.headless", "true",
+        sys.argv = ["streamlit", "run", os.path.join(BUNDLE, "dashboard.py"), "--server.headless", "true", "--server.address", "localhost",
                     "--server.port", "8501", "--browser.gatherUsageStats", "false", "--global.developmentMode", "false"]
         sys.exit(stcli.main())
 
