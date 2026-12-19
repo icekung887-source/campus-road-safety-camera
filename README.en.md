@@ -29,7 +29,7 @@ Python 3.10+ (3.12 recommended, tick "Add python.exe to PATH"). Keep the project
 2. Double-click `install.bat` once.
 3. Double-click `start_app.bat`. The dark-theme app lets you grab a frame, click the 4 road corners for the speed zone (enter real width/length in metres), draw crosswalk / one-way lane / sidewalk / no-parking zones on the frame, save, toggle checks and Start. Stats and recent violations update live; the sidebar opens the dashboard, the 7-day report and Telegram settings.
 
-No Python? Download the `RoadSafetyCam` .exe build from Releases, or make one with `build_exe.bat` after `install.bat`.
+No Python? Download [RoadSafetyCam-v2.1-windows.zip](https://github.com/icekung887-source/campus-road-safety-camera/releases/download/v2.1/RoadSafetyCam-v2.1-windows.zip) (339 MB) from [Release v2.1](https://github.com/icekung887-source/campus-road-safety-camera/releases/tag/v2.1), extract and run `RoadSafetyCam.exe`, or make one with `build_exe.bat` after `install.bat`.
 
 Calibration and zones are saved per camera; redo them only if the camera moves.
 
