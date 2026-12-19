@@ -1,0 +1,7 @@
+# แดชบอร์ดมีภาพรายการผิด: เปิดได้เฉพาะในเครื่องนี้
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false
