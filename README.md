@@ -48,7 +48,7 @@
 3. ดับเบิลคลิก `install.bat` **ครั้งเดียว** รอจนเสร็จ (หลายนาที)
 4. ดับเบิลคลิก `start_app.bat` ทุกครั้งที่ใช้
 
-> **ไม่อยากติดตั้ง Python?** ดาวน์โหลด `RoadSafetyCam` แบบ .exe จากหน้า Releases แตก zip แล้วดับเบิลคลิก `RoadSafetyCam.exe` ได้เลย หรือสร้างเองด้วย `build_exe.bat` (หลังรัน `install.bat`)
+> **ไม่อยากติดตั้ง Python?** ดาวน์โหลด [RoadSafetyCam-v2.1-windows.zip](https://github.com/icekung887-source/campus-road-safety-camera/releases/download/v2.1/RoadSafetyCam-v2.1-windows.zip) (339 MB) จาก [Release v2.1](https://github.com/icekung887-source/campus-road-safety-camera/releases/tag/v2.1) แตก zip แล้วดับเบิลคลิก `RoadSafetyCam.exe` ได้เลย หรือสร้างเองด้วย `build_exe.bat` (หลังรัน `install.bat`)
 
 แอปเป็นธีมมืด มีเมนูด้านซ้าย การ์ดสถิติ และกำหนดจุดบนถนนได้ในหน้าแอปเลย ทำตามลำดับ:
 
