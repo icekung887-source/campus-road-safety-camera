@@ -10,7 +10,7 @@ python -m PyInstaller --noconfirm --clean --windowed --name RoadSafetyCam --icon
   --hidden-import calibrate --hidden-import zones --hidden-import smoke --hidden-import clips ^
   --hidden-import capture --hidden-import rules --hidden-import storage --hidden-import notifier ^
   --hidden-import privacy --hidden-import speed_core ^
-  --collect-all ultralytics --collect-all streamlit --collect-all webview ^
+  --collect-all ultralytics --collect-all torchvision --collect-all streamlit --collect-all webview ^
   --copy-metadata streamlit --copy-metadata ultralytics --copy-metadata torch ^
   app.py
 rem ไฟล์ที่ผู้ใช้แก้ได้ วางไว้ข้าง exe
