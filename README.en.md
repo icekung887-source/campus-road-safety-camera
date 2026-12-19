@@ -27,7 +27,9 @@ Faces and plates of everyone in shown/sent images and clips are blurred. Raw ima
 Python 3.10+ (3.12 recommended, tick "Add python.exe to PATH"). Keep the project in a folder with an English name.
 1. Download (Code → Download ZIP) and extract. For helmet checks, put `helmet.pt` from Releases into `models/`.
 2. Double-click `install.bat` once.
-3. Double-click `start_app.bat`: choose a source → calibrate the speed zone (click 4 road corners, enter real width/length in metres) → optionally draw crosswalk/zones → tick checks → Start → open the dashboard or the 7-day report.
+3. Double-click `start_app.bat`. The dark-theme app lets you grab a frame, click the 4 road corners for the speed zone (enter real width/length in metres), draw crosswalk / one-way lane / sidewalk / no-parking zones on the frame, save, toggle checks and Start. Stats and recent violations update live; the sidebar opens the dashboard, the 7-day report and Telegram settings.
+
+No Python? Download the `RoadSafetyCam` .exe build from Releases, or make one with `build_exe.bat` after `install.bat`.
 
 Calibration and zones are saved per camera; redo them only if the camera moves.
 

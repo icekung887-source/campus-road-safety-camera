@@ -6,3 +6,4 @@ requests
 pandas
 streamlit>=1.50
 python-dotenv
+pywebview>=5.0

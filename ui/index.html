@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Road Safety</title>
+<style>
+:root{--bg:#070b14;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--edge:rgba(255,255,255,.12);--ink:#eef3fb;--sub:#93a3ba;--acc:#5b8cff;--acc2:#8b5cf6;--ok:#34d399;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:14px/1.5 "Segoe UI","Leelawadee UI","Noto Sans Thai",sans-serif;background:
+ radial-gradient(900px 600px at 85% -10%,rgba(91,140,255,.28),transparent 60%),
+ radial-gradient(700px 500px at -10% 110%,rgba(139,92,246,.25),transparent 60%),var(--bg);overflow:hidden}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);height:100vh}
+aside{border-right:1px solid var(--edge);background:rgba(255,255,255,.03);backdrop-filter:blur(18px);padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:0 8px 18px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 6px 20px rgba(91,140,255,.45)}
+nav button{all:unset;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--sub);cursor:pointer;font-size:14px}
+nav button:hover{background:var(--glass);color:var(--ink)}
+nav button.on{background:linear-gradient(90deg,rgba(91,140,255,.25),rgba(91,140,255,.05));color:#fff;box-shadow:inset 2px 0 0 var(--acc)}
+nav svg{width:18px;height:18px;flex:none}
+.side-foot{margin-top:auto;padding:12px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);font-size:12px;color:var(--sub)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:6px}
+main{overflow:auto;padding:24px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+h1{margin:0;font-size:24px;font-weight:700}
+.top p{margin:2px 0 0;color:var(--sub)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:16px;backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{padding:16px 18px;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(91,140,255,.5)}
+.stat .l{color:var(--sub);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.stat .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--glass2)}
+.stat b{display:block;font-size:28px;margin:6px 0 2px;font-weight:700}
+.up{color:var(--ok);font-size:12px}.down{color:var(--bad);font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.card{padding:18px}
+.card h2{margin:0 0 4px;font-size:16px}
+.card .hint{color:var(--sub);font-size:13px;margin:0 0 14px}
+.src{display:flex;gap:8px;margin-bottom:14px}
+input[type=text],input[type=number]{flex:1;background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:10px;color:var(--ink);padding:10px 12px;font:inherit;outline:none}
+input:focus{border-color:var(--acc)}
+.btn{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;background:var(--glass2);border:1px solid var(--edge);font-weight:600;white-space:nowrap;text-align:center}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;box-shadow:0 8px 24px rgba(91,140,255,.4)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0d1220;border:1px solid var(--edge)}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.chips{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(7,11,20,.7);border:1px solid var(--edge);backdrop-filter:blur(8px)}
+.chip.on{background:var(--acc);border-color:var(--acc)}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.steps{display:flex;gap:6px;color:var(--sub);font-size:13px;align-items:center}
+.steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--glass2)}
+.steps i.done{background:var(--ok);color:#06281c}
+.dist{display:flex;gap:8px;align-items:center}
+.dist input{width:80px;flex:none}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--edge)}
+.tg:last-of-type{border:0}
+.tg span small{display:block;color:var(--sub);font-size:12px}
+.sw{position:relative;width:42px;height:24px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw b{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.15);transition:.2s;cursor:pointer}
+.sw b::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+b{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.sw input:checked+b::after{transform:translateX(18px)}
+.run{display:flex;gap:10px;margin-top:16px;align-items:center}
+.run .btn.pri{flex:1;padding:13px}
+.limit{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--sub)}
+.limit input{width:70px;flex:none}
+.row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.log{font:12px/1.6 Consolas,monospace;color:#b9c6d8;height:150px;overflow:auto;background:rgba(0,0,0,.3);border-radius:10px;padding:10px 12px}
+.log .t{color:#5b8cff}
+.recent{display:flex;flex-direction:column;gap:8px}
+.rec{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.rec .k{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.rec div{flex:1}.rec small{color:var(--sub);display:block;font-size:12px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(251,191,36,.15);color:var(--warn)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.row2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);padding:20px}
+.zl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zl span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.toast{position:fixed;right:24px;bottom:24px;max-width:420px;padding:13px 16px;border-radius:12px;background:rgba(20,26,40,.95);border:1px solid var(--edge);box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(20px);opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{transform:none;opacity:1}.toast.err{border-color:var(--bad)}.toast.ok{border-color:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:8}
+.modal.show{display:grid}
+.modal .glass{width:min(520px,92vw);padding:22px;background:rgba(18,24,38,.96)}
+.modal label{display:block;color:var(--sub);font-size:13px;margin:12px 0 4px}
+.modal input{width:100%}
+.mrow{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.live .dot{margin:0}.live.off .dot{background:#64748b;box-shadow:none}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside>
+  <div class="brand"><img src="icon-256.png" alt="" width="34" height="34" style="border-radius:9px;box-shadow:0 6px 20px rgba(91,140,255,.45)">Road Safety Cam</div>
+  <nav id="nav"></nav>
+  <div class="side-foot" id="sidefoot">กำลังโหลด…</div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1>ตั้งค่ากล้องและเริ่มตรวจ</h1><p>เลือกภาพ คลิกมุมถนนบนภาพ บันทึก แล้วกดเริ่ม</p></div>
+   <span class="live off" id="live"><span class="dot"></span><span>ยังไม่ได้ตรวจจับ</span></span>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grid">
+   <section class="glass card">
+    <h2>1 · ภาพจากกล้อง และกำหนดจุดบนถนน</h2>
+    <p class="hint">ไฟล์วิดีโอ เว็บแคม (0) หรือที่อยู่กล้อง เช่น rtsp://… หรือ http://192.168.1.50:8080/video</p>
+    <div class="src">
+     <input type="text" id="source" placeholder="videos/test.mp4">
+     <button class="btn" id="pick">เลือกไฟล์…</button>
+     <button class="btn" id="cam">เว็บแคม</button>
+     <button class="btn pri" id="grab">ดึงภาพ</button>
+    </div>
+    <div class="stage">
+     <canvas id="cv" width="1280" height="720"></canvas>
+     <div class="empty" id="empty">กด "ดึงภาพ" เพื่อแสดงภาพจากกล้อง<br>แล้วคลิกวางจุดบนถนน</div>
+     <div class="chips" id="modes"></div>
+    </div>
+    <div class="stage-foot">
+     <div class="steps" id="steps"></div>
+     <div class="dist" id="distbox">กว้าง <input type="number" id="wm" value="7" step="0.5" min="0"> ม. ยาว <input type="number" id="lm" value="20" step="0.5" min="0"> ม.</div>
+    </div>
+    <div class="stage-foot">
+     <div class="zl" id="zlist"></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="undo">ย้อนจุด</button><button class="btn" id="clear">ล้างโหมดนี้</button>
+      <button class="btn" id="addzone">+ เพิ่มโซนนี้</button>
+      <button class="btn pri" id="save">บันทึกจุดทั้งหมด</button>
+     </div>
+    </div>
+   </section>
+
+   <section class="glass card">
+    <h2>2 · ตรวจอะไรบ้าง</h2>
+    <p class="hint">ความเร็วตรวจเสมอ ที่เหลือเปิดเฉพาะที่วาดโซนไว้แล้ว</p>
+    <div id="toggles"></div>
+    <div class="limit">ความเร็วจำกัด <input type="number" id="limit" value="30" min="1"> km/h</div>
+    <div class="run"><button class="btn pri" id="start">▶ เริ่มตรวจจับ</button><button class="btn" id="stop" disabled>หยุด</button></div>
+    <p class="hint" style="margin:10px 0 0">ระหว่างตรวจจะมีหน้าต่างภาพสดขึ้นมา กด q ที่หน้าต่างนั้นหรือกดหยุดเพื่อปิด</p>
+   </section>
+  </div>
+
+  <div class="row2">
+   <section class="glass card">
+    <h2>บันทึกการทำงาน</h2>
+    <div class="log" id="log"></div>
+   </section>
+   <section class="glass card">
+    <h2>รายการล่าสุด <span class="pill" id="pending" hidden></span></h2>
+    <div class="recent" id="recent"></div>
+   </section>
+  </div>
+ </main>
+</div>
+
+<div class="modal" id="tgm"><div class="glass">
+ <h2 style="margin:0">ตั้งค่า Telegram</h2>
+ <p class="hint" style="margin:6px 0 0">ส่งภาพรายการผิด (เบลอแล้ว) เข้ากลุ่ม Telegram อัตโนมัติ วิธีสร้างบอทดูใน README หัวข้อ "ตั้ง Telegram"</p>
+ <label for="tgt">Bot token</label><input type="text" id="tgt" autocomplete="off">
+ <label for="tgc">Chat id</label><input type="text" id="tgc" autocomplete="off">
+ <div class="mrow"><button class="btn" id="tgx">ปิด</button><button class="btn" id="tgtest">ทดสอบส่ง</button><button class="btn pri" id="tgsave">บันทึก</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let api=null;
+let tt;function toast(msg,kind){const t=$('toast');t.textContent=msg;t.className='toast show '+(kind||'');clearTimeout(tt);tt=setTimeout(()=>t.className='toast',4500);}
+
+// ---------- เมนูซ้าย ----------
+const ic={home:'<path d="M3 11l9-7 9 7v9H3z"/>',cam:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',chart:'<path d="M3 20h18M6 16v-5M11 16V8M16 16v-8M21 16V4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',folder:'<path d="M3 6h7l2 2h9v11H3z"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${p}</svg>`;
+const nav=[['cam','ตั้งค่าและตรวจจับ',null],['list','รายการผิด (แดชบอร์ด)','open_dashboard'],['chart','รายงาน 7 วัน','report'],['folder','โฟลเดอร์ภาพ','open_folder'],['gear','ตั้งค่า Telegram','tg']];
+$('nav').innerHTML=nav.map((n,i)=>`<button data-i="${i}" class="${i?'':'on'}">${svg(ic[n[0]])}${n[1]}</button>`).join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b||!api)return;const a=nav[b.dataset.i][2];if(!a)return;if(a=='tg')return openTg();api[a]();if(a=='open_dashboard')toast('กำลังเปิดแดชบอร์ดในเบราว์เซอร์…');};
+
+// ---------- สวิตช์ ----------
+const tg=[['speed','ความเร็วเกินกำหนด','ตรวจเสมอ ต้องตั้งโซนวัดก่อน'],['crosswalk','ทางม้าลาย','รถชะลอให้คนข้ามไหม'],['helmet','หมวกกันน็อก','ใช้โมเดล models/helmet.pt'],['zones','ย้อนศร / ทางเท้า / ห้ามจอด','ใช้โซนที่วาดไว้'],['smoke','ควันดำ','ใช้ได้ตอนกลางวัน']];
+$('toggles').innerHTML=tg.map(t=>`<div class="tg"><span>${t[1]}<small>${t[2]}</small></span><label class="sw"><input type="checkbox" id="t_${t[0]}" ${t[0]=='speed'?'checked disabled':''}><b></b></label></div>`).join('');
+
+// ---------- วาดจุดบนภาพ ----------
+const modes=[['speed','โซนวัดความเร็ว','#5b8cff'],['crosswalk','ทางม้าลาย','#fbbf24'],['one_way','เลนทางเดียว','#8b5cf6'],['sidewalk','ทางเท้า','#34d399'],['no_parking','ห้ามจอด','#f87171']];
+const color=Object.fromEntries(modes.map(m=>[m[0],m[2]])),label=Object.fromEntries(modes.map(m=>[m[0],m[1]]));
+let mode='speed',img=null,W=1280,H=720,dirty=false;
+const pts={speed:[],crosswalk:[]};let draft=[],arrow=[],stage='poly',zones=[];
+const cv=$('cv'),c=cv.getContext('2d');
+function drawModes(){$('modes').innerHTML=modes.map(m=>`<button class="chip ${m[0]==mode?'on':''}" data-m="${m[0]}">${m[1]}</button>`).join('');}
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;draft=[];arrow=[];stage='poly';drawModes();draw();}};
+function poly(p,col,active,closed){if(!p.length)return;c.strokeStyle=col;c.fillStyle=col+'33';c.lineWidth=active?4:2.5;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(closed&&p.length>2){c.closePath();c.fill();}c.stroke();
+ const r=Math.max(7,W/140);p.forEach((q,i)=>{c.fillStyle=col;c.beginPath();c.arc(q[0],q[1],active?r*1.4:r,0,7);c.fill();if(active){c.fillStyle='#fff';c.font=`bold ${Math.round(r*1.5)}px Segoe UI`;c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,q[0],q[1]+1);}});}
+function arrowLine(a,col){if(a.length<2)return;const[t,h]=a;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=Math.max(4,W/220);c.beginPath();c.moveTo(t[0],t[1]);c.lineTo(h[0],h[1]);c.stroke();const ang=Math.atan2(h[1]-t[1],h[0]-t[0]),s=W/45;c.beginPath();c.moveTo(h[0],h[1]);c.lineTo(h[0]-s*Math.cos(ang-.45),h[1]-s*Math.sin(ang-.45));c.lineTo(h[0]-s*Math.cos(ang+.45),h[1]-s*Math.sin(ang+.45));c.closePath();c.fill();}
+function draw(){c.clearRect(0,0,W,H);if(img)c.drawImage(img,0,0,W,H);else{c.fillStyle='#0d1220';c.fillRect(0,0,W,H);}
+ poly(pts.speed,color.speed,mode=='speed',true);poly(pts.crosswalk,color.crosswalk,mode=='crosswalk',true);
+ zones.forEach(z=>{poly(z.points,color[z.type],false,true);if(z.arrow)arrowLine(z.arrow,color[z.type]);});
+ if(mode!='speed'&&mode!='crosswalk'){poly(draft,color[mode],true,stage!='poly'||draft.length>2);if(arrow.length==1)poly(arrow,'#ffffff',false,false);arrowLine(arrow,'#ffffff');}
+ status();}
+function status(){let msg;const zm=mode!='speed'&&mode!='crosswalk';
+ if(!img)msg='ยังไม่มีภาพ';
+ else if(mode=='speed'){const n=pts.speed.length,o=['ไกลซ้าย','ไกลขวา','ใกล้ขวา','ใกล้ซ้าย'];msg=n<4?`คลิกมุมที่ ${n+1} (${o[n]}) ของสี่เหลี่ยมบนถนน`:'ครบ 4 จุด ✓ ใส่ขนาดจริงแล้วกดบันทึก';}
+ else if(mode=='crosswalk')msg=pts.crosswalk.length<3?'คลิกรอบทางม้าลายอย่างน้อย 3 จุด':`${pts.crosswalk.length} จุด ✓`;
+ else if(stage=='arrow')msg=arrow.length?'คลิกหัวลูกศร (ทิศที่รถควรวิ่ง)':'คลิกหางลูกศร (ทิศที่รถควรวิ่ง)';
+ else msg=draft.length<3?`คลิกรอบพื้นที่${label[mode]}อย่างน้อย 3 จุด`:`${draft.length} จุด กด "+ เพิ่มโซนนี้"`;
+ const n=mode=='speed'?pts.speed.length:0;
+ $('steps').innerHTML=(mode=='speed'?[1,2,3,4].map(i=>`<i class="${i<=n?'done':''}">${i}</i>`).join(''):'')+`<span style="margin-left:6px">${msg}</span>`;
+ $('distbox').style.visibility=mode=='speed'?'visible':'hidden';$('addzone').style.display=zm?'':'none';
+ $('zlist').innerHTML=zones.map((z,i)=>`<span style="border-color:${color[z.type]}">${label[z.type]} ${zones.slice(0,i+1).filter(y=>y.type==z.type).length}${z.arrow?' →':''} <a href="#" data-d="${i}" style="color:var(--bad);text-decoration:none">✕</a></span>`).join('')||'<span>ยังไม่มีโซนย้อนศร/ทางเท้า/ห้ามจอด</span>';}
+$('zlist').onclick=e=>{const d=e.target.dataset.d;if(d!==undefined){e.preventDefault();zones.splice(+d,1);dirty=true;draw();}};
+cv.onclick=e=>{if(!img)return;const r=cv.getBoundingClientRect(),p=[Math.round((e.clientX-r.left)*W/r.width),Math.round((e.clientY-r.top)*H/r.height)];
+ if(mode=='speed'){if(pts.speed.length<4)pts.speed.push(p);}else if(mode=='crosswalk')pts.crosswalk.push(p);
+ else if(stage=='arrow'){arrow.push(p);if(arrow.length==2){zones.push({type:'one_way',points:draft,arrow});draft=[];arrow=[];stage='poly';toast('เพิ่มเลนทางเดียวแล้ว','ok');}}
+ else draft.push(p);dirty=true;draw();};
+$('undo').onclick=()=>{if(mode=='speed'||mode=='crosswalk')pts[mode].pop();else if(stage=='arrow'&&arrow.length)arrow.pop();else if(stage=='arrow')stage='poly';else draft.pop();draw();};
+$('clear').onclick=()=>{if(mode=='speed'||mode=='crosswalk')pts[mode]=[];else{draft=[];arrow=[];stage='poly';zones=zones.filter(z=>z.type!=mode);}dirty=true;draw();};
+$('addzone').onclick=()=>{if(draft.length<3)return toast('คลิกอย่างน้อย 3 จุดก่อน','err');if(mode=='one_way'){stage='arrow';arrow=[];toast('คลิก 2 จุดบนภาพเป็นลูกศรทิศที่ถูกต้อง: หาง แล้วหัว');}else{zones.push({type:mode,points:draft});draft=[];toast('เพิ่ม'+label[mode]+'แล้ว','ok');}dirty=true;draw();};
+
+// ---------- ปุ่มหลัก ----------
+$('cam').onclick=()=>{$('source').value='0';};
+$('pick').onclick=async()=>{const p=await api.pick_file();if(p)$('source').value=p;};
+$('grab').onclick=async()=>{$('grab').disabled=true;$('grab').textContent='กำลังดึง…';
+ const r=await api.grab($('source').value);$('grab').disabled=false;$('grab').textContent='ดึงภาพ';
+ if(r.error)return toast(r.error,'err');const im=new Image();im.onload=()=>{img=im;W=cv.width=r.w;H=cv.height=r.h;$('empty').hidden=true;draw();};im.src=r.img;};
+$('save').onclick=async()=>{const r=await api.save_layout({source:$('source').value,speed:pts.speed,width_m:$('wm').value,length_m:$('lm').value,crosswalk:pts.crosswalk,zones});
+ if(r.error)return toast(r.error,'err');dirty=false;toast('บันทึกแล้ว: '+(r.ok||'ไม่มีอะไรเปลี่ยน'),'ok');refreshFoot();};
+$('start').onclick=async()=>{if(dirty&&!confirmSave())return;const tog={};['crosswalk','helmet','zones','smoke'].forEach(k=>tog[k]=$('t_'+k).checked);
+ const r=await api.start({source:$('source').value,limit:$('limit').value,toggles:tog});if(r.error)return toast(r.error,'err');toast(r.warn||'เริ่มตรวจจับแล้ว รอหน้าต่างภาพสดสักครู่',r.warn?'':'ok');};
+function confirmSave(){toast('มีจุดที่ยังไม่ได้บันทึก กด "บันทึกจุดทั้งหมด" ก่อน','err');return false;}
+$('stop').onclick=()=>api.stop();
+$('recent').onclick=async e=>{const v=e.target.dataset.v;if(v&&!(await api.view(v)))toast('ไม่พบไฟล์ภาพของรายการนี้','err');};
+
+// ---------- Telegram ----------
+async function openTg(){const d=await api.telegram_get();$('tgt').value=d.token;$('tgc').value=d.chat;$('tgm').classList.add('show');}
+$('tgx').onclick=()=>$('tgm').classList.remove('show');
+$('tgsave').onclick=async()=>{await api.telegram_save($('tgt').value,$('tgc').value);$('tgm').classList.remove('show');toast('บันทึกแล้ว ใช้ตอนเริ่มตรวจจับครั้งถัดไป','ok');refreshFoot();};
+$('tgtest').onclick=async()=>{const r=await api.telegram_test($('tgt').value,$('tgc').value);toast(r.error?'ส่งไม่สำเร็จ: '+r.error:'ส่งสำเร็จ ดูข้อความใน Telegram',r.error?'err':'ok');};
+
+// ---------- สถิติ อัปเดตทุก 1.5 วินาที ----------
+const KIND={speed:['SPD','#f87171','เกินความเร็ว'],crosswalk:['YLD','#fbbf24','ไม่ชะลอให้คนข้าม'],no_helmet:['HLM','#fbbf24','ไม่สวมหมวก'],wrong_way:['WRG','#8b5cf6','ย้อนศร'],sidewalk:['SDW','#34d399','ขี่บนทางเท้า'],no_parking:['PRK','#f87171','จอดในที่ห้ามจอด'],black_smoke:['SMK','#94a3b8','สงสัยควันดำ']};
+function delta(a,b,unit,lowGood){if(b==null||!b)return '<span style="color:var(--sub);font-size:12px">ไม่มีข้อมูลวันก่อน</span>';const d=a-b,p=unit?d.toFixed(1)+' '+unit:Math.round(d/b*100)+'%',good=lowGood?d<=0:d>=0;return `<span class="${good?'up':'down'}">${d>=0?'+':''}${p} จากวันก่อน</span>`;}
+function render(s){const st=s.stats,cam=s.camera;
+ const camTxt=s.running?(cam&&cam[0]=='camera_down'?['กล้องหลุด','#f87171']:['กำลังตรวจ','#34d399']):['หยุดอยู่','#93a3ba'];
+ const cards=st?[[`รถที่ตรวจ (${st.day})`,st.cars.toLocaleString(),delta(st.cars,st.cars0),'#5b8cff'],['รายการผิด',st.viol,delta(st.viol,st.viol0,'',true),'#f87171'],['ความเร็วเฉลี่ย',st.avg!=null?st.avg.toFixed(1)+' km/h':'–',st.avg!=null&&st.avg0!=null?delta(st.avg,st.avg0,'km/h',true):'','#fbbf24']]
+  :[['รถที่ตรวจ','–','<span style="color:var(--sub);font-size:12px">ยังไม่มีข้อมูล</span>','#5b8cff'],['รายการผิด','–','','#f87171'],['ความเร็วเฉลี่ย','–','','#fbbf24']];
+ cards.push(['กล้อง',camTxt[0],cam?`<span style="color:var(--sub);font-size:12px">${esc(cam[1])}</span>`:'',camTxt[1]]);
+ $('stats').innerHTML=cards.map(x=>`<div class="glass stat"><div class="l">${esc(x[0])}<span class="ic" style="color:${x[3]}">●</span></div><b>${esc(x[1])}</b>${x[2]}</div>`).join('');
+ $('recent').innerHTML=(s.recent||[]).map(r=>{const k=KIND[r[1]]||['?','#93a3ba',r[1]];const sp=r[1]=='speed'||r[1]=='crosswalk'?` ${Math.round(r[3])} km/h`:'';
+  return `<div class="rec"><span class="k" style="background:${k[1]}22;color:${k[1]}">${k[0]}</span><div>${esc(k[2]+sp)}<small>${esc(r[2]||'')} · ${esc(r[4])}${r[5]=='new'?' · รอยืนยัน':''}</small></div><button class="btn" style="padding:6px 10px" data-v="${r[0]}">ดู</button></div>`;}).join('')||'<p class="hint">ยังไม่มีรายการ</p>';
+ const pd=$('pending');pd.hidden=!s.pending;pd.textContent='รอยืนยัน '+s.pending;
+ $('live').className='live'+(s.running?'':' off');$('live').lastElementChild.textContent=s.running?'กำลังตรวจจับ':'ยังไม่ได้ตรวจจับ';
+ $('start').disabled=s.running;$('stop').disabled=!s.running;$('grab').disabled=s.running;}
+let since=0;
+async function poll(){try{const s=await api.poll(since);since=s.n;const log=$('log');s.lines.forEach(l=>{const d=document.createElement('div');const t=document.createElement('span');t.className='t';t.textContent=l.slice(0,8);d.append(t,' '+l.slice(10));log.append(d);});if(s.lines.length)log.scrollTop=log.scrollHeight;render(s);}catch(e){console.error(e);}setTimeout(poll,1500);}
+async function refreshFoot(){const d=await api.init();$('sidefoot').innerHTML=`<div><span class="dot" style="${d.calibration?'':'background:#64748b;box-shadow:none'}"></span>โซนวัด: ${d.calibration?'ตั้งแล้ว':'ยังไม่ตั้ง'}</div><div><span class="dot" style="${d.helmet_model?'':'background:#64748b;box-shadow:none'}"></span>โมเดลหมวก: ${d.helmet_model?'พร้อม':'ไม่มี'}</div><div><span class="dot" style="${d.telegram?'':'background:#64748b;box-shadow:none'}"></span>Telegram: ${d.telegram?'ตั้งแล้ว':'ยังไม่ตั้ง'}</div>`;return d;}
+async function boot(){api=window.pywebview.api;const d=await refreshFoot();$('source').value=d.source||'';$('limit').value=d.limit;
+ Object.entries(d.toggles).forEach(([k,v])=>$('t_'+k).checked=v);
+ if(d.calibration){pts.speed=d.calibration.image_points.map(p=>p.map(Math.round));$('wm').value=d.calibration.width_m;$('lm').value=d.calibration.length_m;}
+ pts.crosswalk=d.crosswalk||[];zones=(d.zones||[]).map(z=>({type:z.type,points:z.points,arrow:z.arrow,max_stop_sec:z.max_stop_sec}));
+ drawModes();draw();poll();if(d.source&&!d.source.match(/^(\d+|rtsp|http)/))$('grab').click();}
+drawModes();draw();
+if(window.pywebview&&window.pywebview.api)boot();else window.addEventListener('pywebviewready',boot);
+}
+</script>
+</body>
+</html>
